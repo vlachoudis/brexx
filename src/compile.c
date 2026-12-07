@@ -1702,6 +1702,10 @@ C_upper(void)
 {
 	void	*sym;
 
+	/* UPPER needs at least one variable name */
+	if (symbol!=ident_sy)
+		Lerror(ERR_SYMBOL_EXPECTED,1,&symbolstr);
+
 	while (symbol==ident_sy) {
 		sym = SYMBOLADD2LITS;
 		_CodeAddByte(OP_LOAD);
