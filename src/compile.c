@@ -930,6 +930,10 @@ C_do(void)
 static void
 C_drop(void)
 {
+	/* DROP needs at least one name */
+	if (symbol!=ident_sy && symbol!=le_parent)
+		Lerror(ERR_SYMBOL_EXPECTED,1,&symbolstr);
+
 	while (1) {
 		if (symbol==ident_sy) {
 			_CodeAddByte(OP_DROP);
@@ -1697,6 +1701,10 @@ static void
 C_upper(void)
 {
 	void	*sym;
+
+	/* UPPER needs at least one variable name */
+	if (symbol!=ident_sy)
+		Lerror(ERR_SYMBOL_EXPECTED,1,&symbolstr);
 
 	while (symbol==ident_sy) {
 		sym = SYMBOLADD2LITS;
